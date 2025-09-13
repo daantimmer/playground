@@ -1,0 +1,65 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "defaults",
+            "hidden": true,
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "installDir": "${sourceDir}/install",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "On",
+                "CMAKE_COMPILE_WARNING_AS_ERROR": "On"
+            }
+        },
+        {
+            "name": "host",
+            "displayName": "Configuration for Host Tooling and Tests",
+            "inherits": "defaults",
+            "cacheVariables": {
+                "CMAKE_CONFIGURATION_TYPES": "Debug;Release;RelWithDebInfo;MinSizeRel"
+            },
+            "generator": "Ninja Multi-Config"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "host-Debug",
+            "configuration": "Debug",
+            "configurePreset": "host"
+        },
+        {
+            "name": "host-Release",
+            "configuration": "Release",
+            "configurePreset": "host"
+        },
+        {
+            "name": "host-RelWithDebInfo",
+            "configuration": "RelWithDebInfo",
+            "configurePreset": "host"
+        },
+        {
+            "name": "host-MinSizeRel",
+            "configuration": "MinSizeRel",
+            "configurePreset": "host"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "defaults",
+            "hidden": true,
+            "output": {
+                "outputOnFailure": true
+            },
+            "execution": {
+                "noTestsAction": "error",
+                "stopOnFailure": true
+            }
+        },
+        {
+            "name": "host",
+            "configurePreset": "host",
+            "configuration": "Debug",
+            "inherits": "defaults"
+        }
+    ]
+}
